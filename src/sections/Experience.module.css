@@ -1,0 +1,258 @@
+/* Figma "04 — Experience": padding 24 / 80 / 120, gap 48. */
+.experience {
+  overflow: hidden;
+  overflow: clip;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-top: 24px;
+  padding-bottom: 120px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.credentials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.credential {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.credentialTitle {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.credentialDetail {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- toolkit */
+.toolkit {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.toolkitLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+}
+
+/* Software icon — base component is 132 wide; desktop uses it at 0.8. */
+.tool {
+  --s: 0.8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(12px * var(--s));
+  width: calc(132px * var(--s));
+  padding: calc(8px * var(--s)) 0 0;
+  text-align: center;
+  transition: padding 220ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(76px * var(--s));
+  height: calc(76px * var(--s));
+  border: 1px solid var(--border-subtle);
+  border-radius: calc(18px * var(--s));
+  background: var(--bg-secondary);
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+
+.mark {
+  font-weight: 600;
+  font-size: calc(30px * var(--s));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+  transition: color 220ms var(--ease-out);
+}
+
+.glyph {
+  position: relative;
+  display: block;
+  width: calc(24px * var(--s));
+  height: calc(36px * var(--s));
+}
+
+.glyph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.glyphColor {
+  opacity: 0;
+}
+
+/* Labels scale with the icon (the Figma instance is scaled as a whole). */
+.toolName {
+  font-size: calc(12px * var(--s));
+  letter-spacing: calc(1.92px * var(--s));
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 220ms var(--ease-out);
+}
+
+.toolSkill {
+  font-size: calc(11px * var(--s));
+  letter-spacing: calc(1.32px * var(--s));
+  color: var(--gold);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.tool[data-revealed='true'],
+.tool:focus-visible {
+  padding: 0 0 calc(8px * var(--s));
+}
+
+.tool[data-revealed='true'] .tile,
+.tool:focus-visible .tile {
+  background: var(--tool-bg);
+  border-color: var(--border-strong);
+}
+
+.tool[data-revealed='true'] .mark,
+.tool:focus-visible .mark {
+  color: var(--tool-fg);
+}
+
+.tool[data-revealed='true'] .glyphMono,
+.tool:focus-visible .glyphMono {
+  opacity: 0;
+}
+
+.tool[data-revealed='true'] .glyphColor,
+.tool:focus-visible .glyphColor {
+  opacity: 1;
+}
+
+.tool[data-revealed='true'] .toolName,
+.tool:focus-visible .toolName {
+  color: var(--text-primary);
+}
+
+.tool[data-revealed='true'] .toolSkill,
+.tool:focus-visible .toolSkill {
+  opacity: 1;
+}
+
+.tool:focus-visible {
+  outline: none;
+}
+
+.tool:focus-visible .tile {
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+@media (hover: hover) {
+  .tool:hover {
+    padding: 0 0 calc(8px * var(--s));
+  }
+
+  .tool:hover .tile {
+    background: var(--tool-bg);
+    border-color: var(--border-strong);
+  }
+
+  .tool:hover .mark {
+    color: var(--tool-fg);
+  }
+
+  .tool:hover .glyphMono {
+    opacity: 0;
+  }
+
+  .tool:hover .glyphColor {
+    opacity: 1;
+  }
+
+  .tool:hover .toolName {
+    color: var(--text-primary);
+  }
+
+  .tool:hover .toolSkill {
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------- tablet */
+@media (max-width: 1023px) {
+  .credentials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+/* ---------------------------------------------------------------- mobile */
+@media (max-width: 767px) {
+  .inner {
+    gap: 28px;
+    padding-top: 24px;
+    padding-bottom: 88px;
+  }
+
+  .credentials {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .credential {
+    gap: 8px;
+    padding-top: 16px;
+  }
+
+  .toolkit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .toolkitLabel {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .tools {
+    gap: 7px;
+  }
+
+  /* Mobile uses the component at full size in a 112-wide slot. */
+  .tool {
+    --s: 1;
+    width: 112px;
+  }
+}

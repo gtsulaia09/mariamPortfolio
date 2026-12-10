@@ -1,0 +1,18 @@
+.icon {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.group {
+  position: absolute;
+}
+
+.glyph {
+  position: absolute;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}

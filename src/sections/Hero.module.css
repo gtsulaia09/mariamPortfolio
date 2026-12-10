@@ -1,0 +1,287 @@
+/* Desktop frame: 1440 × 1024, positions from Figma "01 — Hero". */
+.hero {
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* clip can't be scrolled by focus() */
+  outline: none;
+}
+
+.stage {
+  position: relative;
+  max-width: var(--page-max);
+  height: 1024px;
+  margin-inline: auto;
+}
+
+.atmos {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.atmosD1 {
+  left: -300px;
+  top: -260px;
+  width: 1000px;
+  height: 820px;
+}
+
+.atmosD2 {
+  left: 760px;
+  top: -120px;
+  width: 900px;
+  height: 900px;
+}
+
+.atmosM1,
+.atmosM2 {
+  display: none;
+}
+
+.rule {
+  position: absolute;
+  top: 176px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-subtle);
+  opacity: 0.6;
+}
+
+.ruleLeft {
+  left: var(--gutter);
+}
+
+.ruleRight {
+  right: var(--gutter);
+}
+
+.identity {
+  position: absolute;
+  left: calc(var(--gutter) + 24px);
+  top: 176px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.badge {
+  right: calc(var(--gutter) + 20px);
+  top: 0;
+  z-index: 2;
+}
+
+.headline {
+  position: absolute;
+  left: calc(var(--gutter) + 16px);
+  top: 300px;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: min(128px, 8.9vw);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.line {
+  display: block;
+}
+
+.accent {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.statement {
+  position: absolute;
+  left: calc(var(--gutter) + 24px);
+  top: 574px;
+  width: 470px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.statementMobile {
+  display: none;
+}
+
+.scroll {
+  position: absolute;
+  left: calc(var(--gutter) + 24px);
+  top: 869px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  color: var(--gold);
+}
+
+.scrollText {
+  color: var(--text-muted);
+  transition: color 200ms var(--ease-out);
+}
+
+.scrollLine {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: var(--gold);
+  transform-origin: top;
+  animation: scroll-line 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-line {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.6);
+  }
+}
+
+.scrollIcon {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .scroll:hover .scrollText {
+    color: var(--text-primary);
+  }
+
+  .scroll:hover .scrollIcon {
+    transform: translateY(3px);
+  }
+}
+
+.scroll:focus-visible .scrollText {
+  color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------------- 1024–1279 */
+@media (max-width: 1279px) {
+  .badge {
+    --badge-scale: 0.8;
+  }
+}
+
+/* ---------------------------------------------------------------- tablet */
+@media (max-width: 1023px) {
+  .stage {
+    height: 940px;
+  }
+
+  .badge {
+    --badge-scale: 0.62;
+    right: calc(var(--gutter) + 4px);
+  }
+
+  .identity {
+    left: var(--gutter);
+    top: 120px;
+  }
+
+  .headline {
+    left: var(--gutter);
+    top: 380px;
+    font-size: 80px;
+  }
+
+  .statement {
+    left: var(--gutter);
+    top: 600px;
+    width: min(420px, calc(100% - 2 * var(--gutter)));
+  }
+
+  .scroll {
+    left: calc(var(--gutter) - 12px);
+    top: 800px;
+  }
+}
+
+/* ---------------------------------------------------------------- mobile: Figma 390 × 902 */
+@media (max-width: 767px) {
+  .stage {
+    height: 902px;
+  }
+
+  .atmosD1,
+  .atmosD2,
+  .rule {
+    display: none;
+  }
+
+  .atmosM1 {
+    display: block;
+    left: -200px;
+    top: -120px;
+    width: 640px;
+    height: 560px;
+  }
+
+  .atmosM2 {
+    display: block;
+    left: 100px;
+    top: 600px;
+    width: 520px;
+    height: 520px;
+  }
+
+  .identity {
+    left: var(--gutter);
+    top: 96px;
+    gap: 4px;
+  }
+
+  .badge {
+    --badge-scale: 0.56;
+    right: 14.8px;
+  }
+
+  .headline {
+    left: var(--gutter);
+    top: 572px;
+    font-size: 52px;
+    line-height: 0.94;
+    letter-spacing: -0.005em;
+  }
+
+  .statement {
+    left: var(--gutter);
+    top: 694px;
+    width: auto;
+    right: var(--gutter);
+    max-width: 350px;
+    font-size: 16px;
+  }
+
+  .statementDesktop {
+    display: none;
+  }
+
+  .statementMobile {
+    display: block;
+  }
+
+  .scroll {
+    left: var(--gutter);
+    top: 838px;
+    flex-direction: row;
+    gap: 10px;
+    padding: 0;
+  }
+
+  .scrollLine {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .headline {
+    font-size: 46px;
+  }
+}

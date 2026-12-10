@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="270" height="210" viewBox="0 0 270 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Card Art" opacity="0.55" filter="url(#filter0_f_0_349)">
+<ellipse id="Glow" cx="135" cy="105" rx="130" ry="100" fill="url(#paint0_radial_0_349)"/>
+<g id="Linework &#226;&#128;&#148; Creative Project Management">
+<path id="Vector" d="M30 105H240" stroke="#C4AC79" stroke-opacity="0.55"/>
+<path id="Vector_2" d="M103 99V97.8667M103 82V83.1333M158 111V112.133M158 128V126.867M213 99V97.9M213 88V89.1M103 86.5333V88.8M103 92.2V94.4667M158 115.533V117.8M158 121.2V123.467M213 92.4V94.6" stroke="#C4AC79" stroke-opacity="0.5"/>
+<path id="Vector_3" d="M77 58H129C130.657 58 132 59.3431 132 61V79C132 80.6569 130.657 82 129 82H77C75.3431 82 74 80.6569 74 79V61C74 59.3431 75.3431 58 77 58Z" stroke="#C4AC79" stroke-opacity="0.7"/>
+<path id="Vector_4" d="M82 67H112M82 73H102" stroke-linecap="round" stroke="#C4AC79" stroke-opacity="0.5"/>
+<path id="Vector_5" d="M132 128H184C185.657 128 187 129.343 187 131V149C187 150.657 185.657 152 184 152H132C130.343 152 129 150.657 129 149V131C129 129.343 130.343 128 132 128Z" stroke="#C4AC79" stroke-opacity="0.7"/>
+<path id="Vector_6" d="M137 137H167M137 143H157" stroke-linecap="round" stroke="#C4AC79" stroke-opacity="0.5"/>
+<path id="Vector_7" d="M195 64H231C232.657 64 234 65.3431 234 67V85C234 86.6569 232.657 88 231 88H195C193.343 88 192 86.6569 192 85V67C192 65.3431 193.343 64 195 64Z" stroke="#C4AC79" stroke-opacity="0.45"/>
+<path id="Vector_8" d="M48 111C51.3137 111 54 108.314 54 105C54 101.686 51.3137 99 48 99C44.6863 99 42 101.686 42 105C42 108.314 44.6863 111 48 111Z" fill="#C4AC79"/>
+<path id="Vector_9" d="M103 111C106.314 111 109 108.314 109 105C109 101.686 106.314 99 103 99C99.6863 99 97 101.686 97 105C97 108.314 99.6863 111 103 111Z" fill="#C4AC79"/>
+<path id="Vector_10" d="M158 111C161.314 111 164 108.314 164 105C164 101.686 161.314 99 158 99C154.686 99 152 101.686 152 105C152 108.314 154.686 111 158 111Z" fill="#141417" stroke-width="1.4" stroke="#C4AC79"/>
+<path id="Vector_11" d="M158 107.2C159.215 107.2 160.2 106.215 160.2 105C160.2 103.785 159.215 102.8 158 102.8C156.785 102.8 155.8 103.785 155.8 105C155.8 106.215 156.785 107.2 158 107.2Z" fill="#C4AC79"/>
+<path id="Vector_12" d="M213 111C216.314 111 219 108.314 219 105C219 101.686 216.314 99 213 99C209.686 99 207 101.686 207 105C207 108.314 209.686 111 213 111Z" fill="#141417" stroke="#C4AC79" stroke-opacity="0.6"/>
+<path id="Vector_13" d="M44 105L47 108L52 102" stroke-width="1.4" stroke="#141417"/>
+<path id="Vector_14" d="M99 105L102 108L107 102" stroke-width="1.4" stroke="#141417"/>
+<path id="Vector_15" d="M30 158H240" stroke="#C4AC79" stroke-opacity="0.2"/>
+<path id="Vector_16" d="M48 154V162M103 154V162M158 154V162M213 154V162" stroke="#C4AC79" stroke-opacity="0.35"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_349" x="0" y="0" width="270" height="210" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.5" result="effect1_foregroundBlur_0_349"/>
+</filter>
+<radialGradient id="paint0_radial_0_349" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(135 105) scale(130 100)">
+<stop stop-color="#C4AB78" stop-opacity="0.22"/>
+<stop offset="1" stop-color="#C4AB78" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

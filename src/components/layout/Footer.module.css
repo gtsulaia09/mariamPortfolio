@@ -1,0 +1,112 @@
+/* Figma "Footer": top rule, pt 48, pb 56, gap 40. */
+.footer {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 48px;
+  padding-bottom: 56px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 100px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.spacer {
+  flex: 1 1 0;
+}
+
+.links {
+  display: flex;
+  gap: 40px;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--text-muted);
+}
+
+.monoMobile,
+.mobileOnly {
+  display: none !important;
+}
+
+@media (max-width: 1023px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 24px 32px;
+  }
+
+  .spacer {
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .links {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    gap: 24px;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    min-height: 0;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .monoDesktop,
+  .desktopOnly {
+    display: none !important;
+  }
+
+  .monoMobile {
+    display: inline-flex !important;
+  }
+
+  .mobileOnly {
+    display: inline !important;
+  }
+
+  .links {
+    gap: 28px;
+  }
+}

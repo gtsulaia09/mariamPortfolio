@@ -1,0 +1,188 @@
+/* Figma "Field" component: label row + 48px input with a bottom rule. */
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.label {
+  color: var(--text-secondary);
+  transition: color 180ms var(--ease-out);
+}
+
+.requirement {
+  color: var(--text-muted);
+}
+
+.control {
+  position: relative;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  caret-color: var(--gold);
+  outline: none;
+  /* keep the label visible below the fixed nav when focused programmatically */
+  scroll-margin-top: calc(var(--nav-h) + 56px);
+  transition: border-color 180ms var(--ease-out);
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.textarea {
+  display: block;
+  height: 120px;
+  padding-top: 12px;
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Focus — gold label, 2px gold rule (drawn as an inset shadow so layout doesn't shift). */
+.field:focus-within .label,
+.isOpen .label {
+  color: var(--gold);
+}
+
+.input:focus,
+.isOpen .input {
+  border-bottom-color: var(--gold);
+  box-shadow: inset 0 -1px 0 var(--gold);
+}
+
+/* Error */
+.isError .label {
+  color: var(--error);
+}
+
+.isError .input,
+.isError .input:focus {
+  border-bottom-color: var(--error);
+  box-shadow: inset 0 -1px 0 var(--error);
+  padding-right: 28px;
+}
+
+.alert {
+  position: absolute;
+  right: 0;
+  top: 15px;
+  color: var(--error);
+}
+
+.helper {
+  margin-top: -2px;
+  color: var(--error);
+}
+
+/* Select */
+.selectButton {
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.placeholder {
+  color: var(--text-muted);
+}
+
+.value {
+  color: var(--text-primary);
+}
+
+.placeholder,
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  color: var(--text-secondary);
+  transition:
+    transform 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.isOpen .chevron {
+  transform: rotate(180deg);
+  color: var(--gold);
+}
+
+@media (hover: hover) {
+  .selectButton:hover {
+    border-bottom-color: var(--text-muted);
+  }
+
+  .isOpen .selectButton:hover {
+    border-bottom-color: var(--gold);
+  }
+}
+
+.listbox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  animation: list-in 160ms var(--ease-out);
+}
+
+@keyframes list-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.optionActive {
+  background: var(--bg-secondary);
+}
+
+.optionCheck {
+  color: var(--gold);
+}

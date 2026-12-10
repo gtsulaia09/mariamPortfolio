@@ -1,0 +1,281 @@
+/*
+ * Geometry is the Figma "ID Badge" component (320 × 1004 content box).
+ * The frame is scaled with --badge-scale for smaller layouts.
+ */
+.frame {
+  --badge-scale: 1;
+  position: absolute;
+  width: calc(320px * var(--badge-scale));
+  height: calc(980px * var(--badge-scale));
+  pointer-events: none;
+}
+
+.scaler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 1004.33px;
+  transform: scale(var(--badge-scale));
+  transform-origin: 0 0;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 320px;
+  height: 1004.33px;
+  transform-origin: 160px 502px;
+  pointer-events: none;
+  transition: transform 520ms cubic-bezier(0.34, 1.2, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.badge[data-state='default'] {
+  transform: translate(16.13px, -0.33px) rotate(-2deg);
+}
+
+.badge[data-state='hover'] {
+  transform: translate(18.92px, 16.83px) rotate(2deg);
+}
+
+.badge[data-state='active'] {
+  transform: translate(0, 36.53px) rotate(0deg) scale(1.06);
+}
+
+/* Intro 1 → Intro 2 → Intro 3 → Intro 4 → Default (plays once). */
+.intro {
+  animation: badge-intro 1540ms 150ms both;
+}
+
+@keyframes badge-intro {
+  0% {
+    transform: translate(-94.15px, -828.24px) rotate(10deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.3, 1);
+  }
+  40.26% {
+    transform: translate(66.07px, 48.95px) rotate(-7deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  63.64% {
+    transform: translate(48.31px, -6.97px) rotate(6deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  83.12% {
+    transform: translate(14.19px, 10.19px) rotate(-1.5deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  100% {
+    transform: translate(16.13px, -0.33px) rotate(-2deg);
+  }
+}
+
+.badge:focus-visible {
+  outline: none;
+}
+
+.badge:focus-visible .holder {
+  border-color: var(--gold);
+}
+
+/* ---------------------------------------------------------------- lanyard */
+.lanyard {
+  position: absolute;
+  left: 142px;
+  top: -40px;
+  width: 36px;
+  height: 470px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border-inline: 1px solid var(--border-strong);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.stitch {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 470px;
+  background: var(--gold);
+  opacity: 0.35;
+}
+
+.lanyardText {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 704px;
+  translate: -50% -50%;
+  rotate: 90deg;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 1.32px;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.clip {
+  position: absolute;
+  left: 146px;
+  top: 418px;
+  width: 28px;
+  height: 40px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #5c5c61 0%, #d1cfc9 45%, #4d4d52 100%);
+}
+
+.ring {
+  position: absolute;
+  left: 149px;
+  top: 448px;
+  width: 22px;
+  height: 22px;
+}
+
+/* ----------------------------------------------------------------- holder */
+.holder {
+  position: absolute;
+  left: 15px;
+  top: 470px;
+  display: block;
+  width: 290px;
+  height: 525.33px;
+  padding: 30px 12px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background:
+    linear-gradient(118.9deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 41.667%, rgba(255, 255, 255, 0.04) 83.333%),
+    var(--bg-elevated);
+  box-shadow:
+    0 0 40px rgba(196, 171, 120, 0.08),
+    0 36px 70px rgba(0, 0, 0, 0.65);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: border-color 320ms var(--ease-out);
+}
+
+.badge[data-state='active'] .holder {
+  border-color: var(--gold);
+}
+
+.slot {
+  position: absolute;
+  left: 118px;
+  top: 11px;
+  width: 52px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg-main);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 264px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.cardRow,
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.portrait {
+  position: relative;
+  display: block;
+  height: 248px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+
+/* Matches Figma's "Photo" layer (7363:7236): the whole 769 × 1024 image is
+   fitted to the 230 × 248 frame (object-fit: fill), exactly as the design
+   renders it, rather than cropped at the image's own proportions. */
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  object-position: bottom;
+}
+
+.shade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 36.29%;
+  background: linear-gradient(180deg, rgba(13, 13, 15, 0) 0%, rgba(13, 13, 15, 0.55) 100%);
+}
+
+.caption {
+  position: absolute;
+  left: 11px;
+  bottom: 9px;
+  font-weight: 500;
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 0.92;
+  color: var(--text-primary);
+}
+
+.role {
+  margin-top: -6px;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.barcode {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 22px;
+  opacity: 0.7;
+}
+
+.barcode span {
+  display: block;
+  height: 100%;
+  background: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
+}

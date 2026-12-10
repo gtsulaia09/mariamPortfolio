@@ -1,0 +1,458 @@
+/* Figma "07 — Services & Pricing": padding 180 / 80, gap 88. */
+.services {
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* clip can't be scrolled by focus() */
+  background: linear-gradient(180deg, #0d0d0f 0%, #141417 18%, #141417 82%, #0d0d0f 100%);
+}
+
+.atmos {
+  position: absolute;
+  left: calc(50% - 720px + 300px);
+  top: 500px;
+  width: 900px;
+  height: 700px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+  padding-block: 180px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- header */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: min(128px, 8.9vw);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.accent {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.headerText {
+  flex: 0 0 360px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---------------------------------------------------------------- deck */
+.deck {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.slot {
+  padding-top: 48px; /* 24 (slot) + 24 (card offset inside its 744px wrapper) */
+}
+
+.card {
+  --tint: 0.03;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 740px;
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(196, 171, 120, var(--tint)) 0%, rgba(196, 171, 120, 0) 60%),
+    var(--bg-secondary);
+  box-shadow: 0 12px 15px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 320ms var(--ease-out),
+    border-color 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out),
+    outline-color 320ms var(--ease-out);
+  outline: 0.5px solid transparent;
+  outline-offset: 0;
+}
+
+.cardToggle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cardToggle:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tagText {
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
+}
+
+/* Art window — blurred art by default, sharp art on hover/selected. */
+.art {
+  position: relative;
+  flex-shrink: 0;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.artLayer {
+  position: absolute;
+  inset: 0 -0.79% 0 0;
+}
+
+.artSoft,
+.artSharp {
+  position: absolute;
+  max-width: none;
+  transition: opacity 320ms var(--ease-out);
+}
+
+.artSoft {
+  inset: -20% -3.15%;
+  width: 106.3%;
+  height: 140%;
+}
+
+.artSharp {
+  inset: -16.67% -1.18%;
+  width: 102.36%;
+  height: 133.34%;
+  opacity: 0;
+}
+
+.title {
+  min-height: 66px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.priceValue {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--text-primary);
+  transition: color 320ms var(--ease-out);
+}
+
+.description {
+  min-height: 66px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.divider {
+  display: block;
+  flex-shrink: 0;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.deliverables {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.deliverables li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.spacer {
+  flex: 1 0 0;
+}
+
+.scopeNote {
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
+}
+
+.cta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ctaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  border-radius: 2px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition:
+    gap 320ms var(--ease-out),
+    color 320ms var(--ease-out),
+    background-color 320ms var(--ease-out),
+    padding 320ms var(--ease-out);
+}
+
+.ctaUnderline {
+  display: block;
+  height: 1px;
+  background: var(--border-strong);
+  transition:
+    background-color 320ms var(--ease-out),
+    opacity 320ms var(--ease-out);
+}
+
+/* ---- hover */
+@media (hover: hover) {
+  .card:not([data-selected='true']):hover {
+    --tint: 0.07;
+    transform: translateY(-23px) scale(1.03);
+    border-color: var(--gold-deep);
+    box-shadow:
+      0 0 48px rgba(196, 171, 120, 0.12),
+      0 28px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  .card:not([data-selected='true']):hover .artSoft {
+    opacity: 0;
+  }
+
+  .card:not([data-selected='true']):hover .artSharp {
+    opacity: 1;
+  }
+
+  .card:not([data-selected='true']):hover .ctaRow {
+    gap: 14px;
+    color: var(--gold);
+  }
+
+  .card:not([data-selected='true']):hover .ctaUnderline {
+    background: var(--gold);
+  }
+
+  .card[data-selected='true'] .ctaRow:hover {
+    background: var(--text-primary);
+  }
+}
+
+.ctaRow:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ---- selected */
+.card[data-selected='true'] {
+  --tint: 0.07;
+  transform: translateY(-12px);
+  border-color: var(--gold);
+  outline-color: var(--gold);
+  box-shadow:
+    0 0 48px rgba(196, 171, 120, 0.12),
+    0 28px 60px rgba(0, 0, 0, 0.55);
+}
+
+.card[data-selected='true'] .tagText,
+.card[data-selected='true'] .scopeNote {
+  opacity: 1;
+}
+
+.card[data-selected='true'] .priceValue {
+  color: var(--gold);
+}
+
+.card[data-selected='true'] .artSoft {
+  opacity: 0;
+}
+
+.card[data-selected='true'] .artSharp {
+  opacity: 1;
+}
+
+.card[data-selected='true'] .ctaRow {
+  justify-content: center;
+  padding-left: 16px;
+  background: var(--gold);
+  color: var(--bg-main);
+}
+
+.card[data-selected='true'] .ctaUnderline {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- pricing note */
+.note {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 124px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.noteText {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.noteSpacer {
+  flex: 1 1 0;
+}
+
+/* ---------------------------------------------------------------- < 1280 */
+@media (max-width: 1279px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headerText {
+    flex: none;
+    max-width: 460px;
+  }
+
+  .deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+  }
+
+  .card {
+    height: auto;
+    min-height: 640px;
+  }
+}
+
+/* ---------------------------------------------------------------- tablet */
+@media (max-width: 1023px) {
+  .inner {
+    gap: 64px;
+    padding-block: 120px;
+  }
+
+  .note {
+    flex-wrap: wrap;
+    min-height: 0;
+  }
+
+  .noteText {
+    flex: 1 1 300px;
+  }
+
+  .noteSpacer {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- mobile */
+@media (max-width: 767px) {
+  .atmos {
+    left: -300px;
+    top: 900px;
+  }
+
+  .inner {
+    gap: 40px;
+    padding-block: 96px;
+  }
+
+  .header {
+    gap: 40px;
+  }
+
+  .heading {
+    font-size: min(80px, 20.5vw);
+    line-height: 0.86;
+    letter-spacing: -0.015em;
+    white-space: normal;
+  }
+
+  .headerText {
+    max-width: none;
+  }
+
+  .deck {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .slot {
+    padding-top: 4px;
+  }
+
+  .card {
+    height: 740px;
+    min-height: 0;
+  }
+
+  .note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .note > :first-child {
+    display: none;
+  }
+
+  .noteText {
+    flex: none;
+  }
+
+  .noteButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

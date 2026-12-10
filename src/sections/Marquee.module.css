@@ -1,0 +1,87 @@
+.marquee {
+  --gap: 40px;
+  --size: 72px;
+  --star: 28px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 160px;
+  overflow: hidden;
+  overflow: clip;
+  border-block: 1px solid var(--border-subtle);
+}
+
+.track {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--gap);
+  width: max-content;
+  animation: marquee 64s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.sequence {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--gap);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  white-space: nowrap;
+}
+
+.wordPrimary,
+.wordSecondary {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: var(--size);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wordPrimary {
+  color: var(--text-primary);
+}
+
+.wordSecondary {
+  color: var(--text-secondary);
+}
+
+.asterisk {
+  width: var(--star) !important;
+  height: var(--star) !important;
+  color: var(--gold);
+}
+
+/* translate by one sequence + one gap so the loop is seamless */
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - var(--gap) / 2));
+  }
+}
+
+@media (max-width: 767px) {
+  .marquee {
+    --gap: 24px;
+    --size: 43px;
+    --star: 17px;
+    height: 100px;
+  }
+
+  .track {
+    animation-duration: 48s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

@@ -1,0 +1,249 @@
+/* Figma "03 — About": padding 120 / 80 / 96, gap 64. */
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding-top: 120px;
+  padding-bottom: 96px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 74px;
+}
+
+.intro {
+  display: flex;
+  flex: 0 0 470px;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.32px;
+  color: var(--text-primary);
+}
+
+.accent {
+  display: block;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.body {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.bodyMobile {
+  display: none;
+}
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.signatureText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- cards */
+.cards {
+  display: grid;
+  flex: 1 1 736px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  max-width: 736px;
+}
+
+.cardSlot {
+  padding-top: 8px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 300px;
+  padding: 32px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  outline: none;
+  transition:
+    transform 280ms var(--ease-out),
+    background-color 280ms var(--ease-out),
+    border-color 280ms var(--ease-out);
+}
+
+.glow {
+  position: absolute;
+  left: 119px;
+  top: -141px;
+  width: 360px;
+  height: 260px;
+  background: radial-gradient(closest-side, rgba(196, 171, 120, 0.16), rgba(196, 171, 120, 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-out);
+}
+
+.cardTop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.symbol {
+  width: 40px;
+  height: 40px;
+  transition: transform 280ms var(--ease-out);
+}
+
+.cardSpacer {
+  flex: 1 0 0;
+}
+
+.cardTitle {
+  position: relative;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.cardText {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  transition: color 280ms var(--ease-out);
+}
+
+.accentLine {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  transition: width 280ms var(--ease-out);
+}
+
+.card:focus-visible,
+.card:hover {
+  transform: translateY(-8px);
+  background: var(--bg-secondary);
+  border-color: var(--gold-deep);
+}
+
+.card:focus-visible .glow,
+.card:hover .glow {
+  opacity: 1;
+}
+
+.card:focus-visible .symbol,
+.card:hover .symbol {
+  transform: rotate(45deg);
+}
+
+.card:focus-visible .cardText,
+.card:hover .cardText {
+  color: var(--text-primary);
+}
+
+.card:focus-visible .accentLine,
+.card:hover .accentLine {
+  width: 64px;
+}
+
+/* ---------------------------------------------------------------- < 1280 */
+@media (max-width: 1279px) {
+  .row {
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .intro {
+    flex: none;
+    max-width: 620px;
+  }
+
+  .cards {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* ---------------------------------------------------------------- mobile */
+@media (max-width: 767px) {
+  .inner {
+    gap: 40px;
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  .row {
+    gap: 40px;
+  }
+
+  .intro {
+    gap: 40px;
+  }
+
+  .signature {
+    display: none;
+  }
+
+  .heading {
+    font-weight: 300;
+    font-size: 52px;
+    line-height: 0.94;
+    letter-spacing: -0.26px;
+  }
+
+  .accent {
+    display: inline;
+  }
+
+  .body {
+    font-size: 16px;
+  }
+
+  .bodyDesktop {
+    display: none;
+  }
+
+  .bodyMobile {
+    display: block;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 374px) {
+  .card {
+    height: auto;
+    min-height: 300px;
+    padding: 28px;
+  }
+}

@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="260" height="200" viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Card Art">
+<ellipse id="Glow" cx="130" cy="100" rx="130" ry="100" fill="url(#paint0_radial_0_107)"/>
+<g id="Linework &#226;&#128;&#148; Illustration &#38; Graphic Design">
+<path id="Vector" d="M21 143C61 63 107 165 151 97C179 55 217 59 239 83" stroke-width="1.4" stroke-linecap="round" stroke="#C4AC79"/>
+<path id="Vector_2" d="M37 157C85 99 121 171 171 121C193 99 213 105 227 117" stroke-linecap="round" stroke="#C4AC79" stroke-opacity="0.45"/>
+<path id="Vector_3" d="M207 85C207 99.3594 195.359 111 181 111C166.641 111 155 99.3594 155 85C155 70.6406 166.641 59 181 59C195.359 59 207 70.6406 207 85Z" stroke="#C4AC79" stroke-opacity="0.7"/>
+<path id="Vector_4" d="M193 85C193 91.6274 187.627 97 181 97C174.373 97 169 91.6274 169 85C169 78.3726 174.373 73 181 73C187.627 73 193 78.3726 193 85Z" stroke="#C4AC79" stroke-opacity="0.35"/>
+<path id="Vector_5" d="M45 59L101 115" stroke-linecap="round" stroke="#C4AC79" stroke-opacity="0.6"/>
+<path id="Vector_6" d="M101 115L109 123L97 119L101 115Z" fill="#C4AC79"/>
+<path id="Vector_7" d="M87 47L90.5 57.5L101 61L90.5 64.5L87 75L83.5 64.5L73 61L83.5 57.5L87 47Z" fill="#C4AC79"/>
+<path id="Vector_8" d="M217 145C218.105 145 219 144.105 219 143C219 141.895 218.105 141 217 141C215.895 141 215 141.895 215 143C215 144.105 215.895 145 217 145Z" fill="#C4AC79"/>
+<path id="Vector_9" d="M229 134.2C229.663 134.2 230.2 133.663 230.2 133C230.2 132.337 229.663 131.8 229 131.8C228.337 131.8 227.8 132.337 227.8 133C227.8 133.663 228.337 134.2 229 134.2Z" fill="#C4AC79"/>
+<path id="Vector_10" d="M59 122.5C59.8284 122.5 60.5 121.828 60.5 121C60.5 120.172 59.8284 119.5 59 119.5C58.1716 119.5 57.5 120.172 57.5 121C57.5 121.828 58.1716 122.5 59 122.5Z" fill="#C4AC79"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_107" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(130 100) scale(130 100)">
+<stop stop-color="#C4AB78" stop-opacity="0.22"/>
+<stop offset="1" stop-color="#C4AB78" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

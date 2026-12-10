@@ -1,0 +1,181 @@
+/* ---------------------------------------------------------------- Monogram */
+.monogram {
+  --mono-size: 44px;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--mono-size);
+  height: var(--mono-size);
+  border: calc(var(--mono-size) / 44) solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(var(--mono-size) * 0.5455);
+  line-height: 1;
+  /* optical centring of the lowercase "ms" */
+  padding-bottom: calc(var(--mono-size) * 0.06);
+  user-select: none;
+}
+
+/* ------------------------------------------------------------------ Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    gap 180ms var(--ease-out),
+    padding 180ms var(--ease-out);
+}
+
+.primary {
+  background: var(--gold);
+  color: var(--bg-main);
+}
+
+.ghost {
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    background: var(--text-primary);
+    gap: 16px;
+    padding-right: 18px;
+  }
+
+  .ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    gap: 16px;
+    padding-right: 18px;
+  }
+}
+
+.primary:active:not(:disabled) {
+  background: var(--gold-deep);
+  transition-duration: 120ms;
+}
+
+.ghost:active {
+  background: var(--bg-elevated);
+  transition-duration: 120ms;
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg-main),
+    0 0 0 3px var(--gold);
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.block {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------- TextLink */
+.textLink {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 0;
+  color: var(--text-primary);
+}
+
+.textLinkRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 4px;
+  white-space: nowrap;
+  transition:
+    gap 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.underline {
+  display: block;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .textLink:hover .textLinkRow {
+    gap: 12px;
+    color: var(--gold);
+  }
+
+  .textLink:hover .underline {
+    width: 100%;
+  }
+}
+
+.textLink:focus-visible .underline {
+  width: 100%;
+}
+
+.textLink:focus-visible .textLinkRow {
+  color: var(--gold);
+}
+
+/* ------------------------------------------------------------ SectionLabel */
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.sectionLabelText {
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.rule {
+  flex: 1 1 0;
+  min-width: 1px;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.sectionLabelMeta {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .sectionLabelMeta {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------- Atmosphere */
+.atmosphere {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ------------------------------------------------------------------- Star */
+.star {
+  color: var(--gold);
+}

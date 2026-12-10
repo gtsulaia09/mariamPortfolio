@@ -1,0 +1,496 @@
+/* Figma "06 — Selected Works": padding 160 / 80, gap 96. */
+.works {
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* clip can't be scrolled by focus() */
+}
+
+.atmos {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.atmos1 {
+  left: calc(50% - 720px - 300px);
+  top: 600px;
+}
+
+.atmos2 {
+  left: calc(50% - 720px + 900px);
+  top: 2400px;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+  padding-block: 160px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.bodySecondary {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.mobileOnly,
+.mobileText {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- intro */
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.heading {
+  max-width: 940px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.32px;
+  color: var(--text-primary);
+}
+
+.accent {
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.introText {
+  flex: 0 0 300px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---------------------------------------------------------------- media (shared) */
+.mediaImage {
+  position: absolute;
+  inset: 0;
+  transition: inset 400ms var(--ease-out);
+}
+
+.mediaImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------- featured */
+.featured {
+  display: flex;
+  gap: 56px;
+}
+
+.featuredMedia {
+  position: relative;
+  display: block;
+  flex: 0 1 820px;
+  aspect-ratio: 820 / 560;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-secondary);
+}
+
+.chip {
+  position: absolute;
+  left: 24px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(13, 13, 15, 0.88);
+  color: var(--text-primary);
+  opacity: 0;
+  transition:
+    opacity 400ms var(--ease-out),
+    bottom 400ms var(--ease-out);
+}
+
+.chip :global(span:last-child) {
+  color: var(--gold);
+}
+
+.featuredMedia:hover .mediaImage,
+.featuredMedia:focus-visible .mediaImage {
+  inset: -2%;
+}
+
+.featuredMedia:hover .chip,
+.featuredMedia:focus-visible .chip {
+  bottom: 24px;
+  opacity: 1;
+}
+
+.featuredInfo {
+  display: flex;
+  flex: 1 1 404px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+}
+
+.featuredText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.featuredTitle {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.32px;
+  color: var(--text-primary);
+}
+
+.featuredSubtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--text-secondary);
+}
+
+.supporting {
+  width: 100%;
+  aspect-ratio: 404 / 210;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------- grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+.columnB {
+  padding-top: 220px;
+}
+
+.stacked {
+  display: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cardMedia {
+  position: relative;
+  display: block;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-secondary);
+}
+
+.cardMedia .mediaImage {
+  transition-duration: 300ms;
+}
+
+.cardInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.cardCategory {
+  color: var(--text-secondary);
+  transition: color 300ms var(--ease-out);
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.4px;
+  color: var(--text-primary);
+}
+
+.cardLink {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 0;
+  color: var(--text-primary);
+}
+
+.cardLinkRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 4px;
+  transition:
+    gap 300ms var(--ease-out),
+    color 300ms var(--ease-out);
+}
+
+.cardLinkUnderline {
+  display: block;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 300ms var(--ease-out);
+}
+
+.card:hover .cardMedia .mediaImage,
+.card:focus-within .cardMedia .mediaImage {
+  inset: -2%;
+}
+
+.card:hover .cardCategory,
+.card:focus-within .cardCategory {
+  color: var(--gold);
+}
+
+.card:hover .cardLinkRow,
+.card:focus-within .cardLinkRow {
+  gap: 14px;
+  color: var(--gold);
+}
+
+.card:hover .cardLinkUnderline,
+.card:focus-within .cardLinkUnderline {
+  width: 100%;
+}
+
+.cardLink:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Touch screens have no hover: cards rest in their active state (Figma 390 frame). */
+@media (hover: none), (max-width: 767px) {
+  .card .cardMedia .mediaImage {
+    inset: -2%;
+  }
+
+  .card .cardCategory {
+    color: var(--gold);
+  }
+
+  .card .cardLinkRow {
+    gap: 14px;
+    color: var(--gold);
+  }
+
+  .card .cardLinkUnderline {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- cta */
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.rule {
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.ctaLink {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------- < 1280 */
+@media (max-width: 1279px) {
+  .heading {
+    font-size: 56px;
+  }
+
+  .featuredTitle {
+    font-size: 56px;
+  }
+
+  .cardMedia {
+    height: 440px;
+  }
+}
+
+/* ---------------------------------------------------------------- tablet */
+@media (max-width: 1023px) {
+  .inner {
+    gap: 72px;
+    padding-block: 120px;
+  }
+
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .introText {
+    flex: none;
+    max-width: 460px;
+  }
+
+  .featured {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .featuredMedia {
+    flex: none;
+    width: 100%;
+  }
+
+  .featuredInfo {
+    flex: none;
+  }
+
+  .supporting {
+    display: none;
+  }
+
+  .column {
+    gap: 80px;
+  }
+
+  .columnB {
+    padding-top: 140px;
+  }
+
+  .cardMedia {
+    height: 380px;
+  }
+}
+
+/* ---------------------------------------------------------------- mobile */
+@media (max-width: 767px) {
+  .atmos1 {
+    left: -300px;
+    top: 400px;
+  }
+
+  .atmos2 {
+    left: 100px;
+    top: auto;
+    bottom: 600px;
+  }
+
+  .inner {
+    gap: 40px;
+    padding-block: 96px;
+  }
+
+  .heading {
+    font-weight: 300;
+    font-size: 52px;
+    line-height: 0.94;
+    letter-spacing: -0.26px;
+  }
+
+  .introText {
+    display: none;
+  }
+
+  .featured {
+    gap: 16px;
+  }
+
+  .featuredMedia {
+    aspect-ratio: 350 / 262;
+  }
+
+  .featuredText {
+    gap: 16px;
+  }
+
+  .featuredTitle {
+    order: -1;
+    font-weight: 300;
+    font-size: 52px;
+    line-height: 0.94;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline;
+  }
+
+  .grid {
+    display: block;
+  }
+
+  .column {
+    display: none;
+  }
+
+  .stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .cardMedia {
+    height: 520px;
+  }
+
+  .desktopText {
+    display: none;
+  }
+
+  .mobileText {
+    display: inline;
+  }
+
+  .cardLink {
+    padding: 0;
+  }
+
+  .cta > p,
+  .rule,
+  .ctaButton {
+    display: none !important;
+  }
+
+  .ctaLink {
+    display: inline-flex !important;
+  }
+}

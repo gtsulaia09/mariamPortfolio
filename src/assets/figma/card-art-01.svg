@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="270" height="210" viewBox="0 0 270 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Card Art" opacity="0.55" filter="url(#filter0_f_0_638)">
+<ellipse id="Glow" cx="135" cy="105" rx="130" ry="100" fill="url(#paint0_radial_0_638)"/>
+<g id="Linework &#226;&#128;&#148; Illustration &#38; Graphic Design">
+<path id="Vector" d="M26 148C66 68 112 170 156 102C184 60 222 64 244 88" stroke-width="1.4" stroke-linecap="round" stroke="#C4AC79"/>
+<path id="Vector_2" d="M42 162C90 104 126 176 176 126C198 104 218 110 232 122" stroke-linecap="round" stroke="#C4AC79" stroke-opacity="0.45"/>
+<path id="Vector_3" d="M212 90C212 104.359 200.359 116 186 116C171.641 116 160 104.359 160 90C160 75.6406 171.641 64 186 64C200.359 64 212 75.6406 212 90Z" stroke="#C4AC79" stroke-opacity="0.7"/>
+<path id="Vector_4" d="M198 90C198 96.6274 192.627 102 186 102C179.373 102 174 96.6274 174 90C174 83.3726 179.373 78 186 78C192.627 78 198 83.3726 198 90Z" stroke="#C4AC79" stroke-opacity="0.35"/>
+<path id="Vector_5" d="M50 64L106 120" stroke-linecap="round" stroke="#C4AC79" stroke-opacity="0.6"/>
+<path id="Vector_6" d="M106 120L114 128L102 124L106 120Z" fill="#C4AC79"/>
+<path id="Vector_7" d="M92 52L95.5 62.5L106 66L95.5 69.5L92 80L88.5 69.5L78 66L88.5 62.5L92 52Z" fill="#C4AC79"/>
+<path id="Vector_8" d="M222 150C223.105 150 224 149.105 224 148C224 146.895 223.105 146 222 146C220.895 146 220 146.895 220 148C220 149.105 220.895 150 222 150Z" fill="#C4AC79"/>
+<path id="Vector_9" d="M234 139.2C234.663 139.2 235.2 138.663 235.2 138C235.2 137.337 234.663 136.8 234 136.8C233.337 136.8 232.8 137.337 232.8 138C232.8 138.663 233.337 139.2 234 139.2Z" fill="#C4AC79"/>
+<path id="Vector_10" d="M64 127.5C64.8284 127.5 65.5 126.828 65.5 126C65.5 125.172 64.8284 124.5 64 124.5C63.1716 124.5 62.5 125.172 62.5 126C62.5 126.828 63.1716 127.5 64 127.5Z" fill="#C4AC79"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_638" x="0" y="0" width="270" height="210" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.5" result="effect1_foregroundBlur_0_638"/>
+</filter>
+<radialGradient id="paint0_radial_0_638" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(135 105) scale(130 100)">
+<stop stop-color="#C4AB78" stop-opacity="0.22"/>
+<stop offset="1" stop-color="#C4AB78" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

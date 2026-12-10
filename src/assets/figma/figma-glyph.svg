@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="19.2" height="28.8" viewBox="0 0 19.2 28.8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Glyph" clip-path="url(#clip0_0_33)">
+<path id="Shape 1" d="M0 4.8C0 2.14903 2.14903 0 4.8 0H9.6V9.6H4.8C2.14903 9.6 0 7.45097 0 4.8V4.8Z" fill="#B5B2AD"/>
+<path id="Shape 2" d="M9.6 0H14.4C17.051 0 19.2 2.14903 19.2 4.8V4.8C19.2 7.45097 17.051 9.6 14.4 9.6H9.6V0Z" fill="#B5B2AD"/>
+<path id="Shape 3" d="M0 14.4C0 11.749 2.14903 9.6 4.8 9.6H9.6V19.2H4.8C2.14903 19.2 0 17.051 0 14.4V14.4Z" fill="#B5B2AD"/>
+<circle id="Shape 4" cx="14.4" cy="14.4" r="4.8" fill="#B5B2AD"/>
+<path id="Shape 5" d="M0 24C0 21.349 2.14903 19.2 4.8 19.2H9.6V24C9.6 26.651 7.45097 28.8 4.8 28.8V28.8C2.14903 28.8 0 26.651 0 24V24Z" fill="#B5B2AD"/>
+</g>
+<defs>
+<clipPath id="clip0_0_33">
+<rect width="19.2" height="28.8" fill="white"/>
+</clipPath>
+</defs>
+</svg>

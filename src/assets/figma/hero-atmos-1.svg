@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1000" height="820" viewBox="0 0 1000 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Atmosphere" cx="500" cy="410" rx="500" ry="410" fill="url(#paint0_radial_0_59)"/>
+<defs>
+<radialGradient id="paint0_radial_0_59" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 410) scale(500 410)">
+<stop stop-color="#C4AB78" stop-opacity="0.13"/>
+<stop offset="1" stop-color="#C4AB78" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

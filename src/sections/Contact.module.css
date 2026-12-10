@@ -1,0 +1,288 @@
+/* Figma "05 — Contact": padding 180 / 80 / 160, gap 80. */
+.contact {
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* clip can't be scrolled by focus() */
+}
+
+.atmos {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.atmos1 {
+  left: calc(50% - 720px - 200px);
+  top: -100px;
+  width: 1100px;
+  height: 900px;
+}
+
+.atmos2 {
+  left: calc(50% - 720px + 900px);
+  top: 700px;
+  width: 800px;
+  height: 700px;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  padding-top: 180px;
+  padding-bottom: 160px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: min(144px, 10vw);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.accent {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.details {
+  display: flex;
+  flex: 0 1 500px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+  min-width: 0;
+}
+
+.spacer {
+  flex: 1 0 32px;
+}
+
+.formColumn {
+  flex: 0 1 700px;
+  min-width: 0;
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---------------------------------------------------------------- big CTA */
+.bigCta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-primary);
+}
+
+.bigCtaRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: gap 220ms var(--ease-out);
+}
+
+.bigCtaText {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 56px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 220ms var(--ease-out);
+}
+
+.seal {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  transition:
+    background-color 220ms var(--ease-out),
+    color 220ms var(--ease-out);
+}
+
+.bigCtaUnderline {
+  display: block;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 220ms var(--ease-out);
+}
+
+.bigCta:focus-visible {
+  outline: none;
+}
+
+.bigCta:focus-visible .bigCtaRow,
+.bigCta:hover .bigCtaRow {
+  gap: 32px;
+}
+
+.bigCta:focus-visible .bigCtaText,
+.bigCta:hover .bigCtaText {
+  color: var(--gold);
+}
+
+.bigCta:focus-visible .seal,
+.bigCta:hover .seal {
+  background: var(--gold);
+  color: var(--bg-main);
+}
+
+.bigCta:focus-visible .bigCtaUnderline,
+.bigCta:hover .bigCtaUnderline {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------- facts */
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fact dd {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+}
+
+.factsMobile {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- tablet */
+@media (max-width: 1023px) {
+  .inner {
+    gap: 64px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  .columns {
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .details,
+  .formColumn {
+    flex: none;
+    width: 100%;
+  }
+
+  .spacer {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- mobile */
+@media (max-width: 767px) {
+  .atmos1 {
+    left: -400px;
+  }
+
+  .atmos2 {
+    left: -100px;
+  }
+
+  .inner {
+    gap: 40px;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+  .headline {
+    font-size: min(60px, 15.4vw);
+    line-height: 0.86;
+    letter-spacing: -0.015em;
+  }
+
+  .columns {
+    gap: 40px;
+  }
+
+  .details {
+    gap: 40px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  /* The Figma mobile CTA is the desktop component at 0.72. */
+  .bigCtaRow {
+    gap: 17px;
+  }
+
+  .bigCta:hover .bigCtaRow,
+  .bigCta:focus-visible .bigCtaRow {
+    gap: 23px;
+  }
+
+  .bigCtaText {
+    font-size: 40.3px;
+  }
+
+  .seal {
+    width: 52px;
+    height: 52px;
+  }
+
+  .seal > span {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .facts {
+    display: none;
+  }
+
+  .factsMobile {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .profiles {
+    gap: 0 28px;
+  }
+}
+
+@media (max-width: 359px) {
+  .bigCtaText {
+    font-size: 34px;
+  }
+}
